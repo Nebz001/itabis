@@ -40,21 +40,21 @@ Corrections and rejected suggestions: Keep the strongest examples here. The fina
 
 #### Correction 3
 
-- **Date:**
+- **Date:** November 2026
 - **Task:** A02
-- **What the AI said or did:**
-- **What was wrong:**
-- **How I found out:**
-- **What I did instead:**
+- **What the AI said or did:** Said to use .NET 11 because the newest version is best.
+- **What was wrong:** .NET 11 is STS. .NET 10 is LTS, supported until Nov 14, 2028, so it is the safer pick. Source: dotnet.microsoft.com support policy.
+- **How I found out:** Checked the official docs while preparing the A02 tech stack report.
+- **What I did instead:** Chose .NET 10 (LTS).
 
 #### Correction 4
 
-- **Date:**
+- **Date:** November 2026
 - **Task:** A02
-- **What the AI said or did:**
-- **What was wrong:**
-- **How I found out:**
-- **What I did instead:**
+- **What the AI said or did:** Said turning on CORS secures the API.
+- **What was wrong:** Rejected. CORS only tells browsers which sites may read responses. It is not login or access control. Source: MDN Web Docs, CORS.
+- **How I found out:** Checked the official docs while preparing the A02 tech stack report.
+- **What I did instead:** Rejected the claim. Access control comes from login and authorization policies (see AGENTS.md section 7), not from CORS.
 
 ## A03
 
@@ -82,6 +82,7 @@ Corrections and rejected suggestions: Keep the strongest examples here. The fina
 - **Decisions made:**
   - Database user: the human chose the local `postgres` superuser (no password) for the user-secret, and the README was updated to say so. This was replaced in A05 (see Entry 7).
   - `docs/db-setup.sql` (optional limited `siteslend_app` user) was written but not run. It stays in `docs/` as the safer option, and the README points to it.
+    - Update 2026-12-02: db-setup.sql became the main setup script in A05 (see Entry 7).
 - **To do:** read the full diff; open the page in a browser (the agent could not take screenshots).
 - **Decision:** Draft, needs human review
 - **Why:** Not decided yet. The human checks and finishes this entry.
@@ -95,7 +96,7 @@ Corrections and rejected suggestions: Keep the strongest examples here. The fina
 - **What it produced or changed:**
   - No code or config changed.
   - Compared the repo with the A03 scope (Angular, ASP.NET Core API, PostgreSQL, Git, lint and tests). All done, but the work is uncommitted. The first `dotnet test` run failed 1 of 2 because PostgreSQL was not running (connection refused on 5432).
-  - The Week 1 tech stack report was not found in the repo or Google Drive, so no setup decision was mapped to it.
+    - Update 2026-12-02: committed and merged in PR #1.
   - After the human started PostgreSQL, re-ran everything.
   - The human dropped the "local-only repo" item because the GitHub `origin` remote is used.
   - Gave the human a branch and slice-by-slice commit plan so the A03 work shows on a pull request.
@@ -107,7 +108,8 @@ Corrections and rejected suggestions: Keep the strongest examples here. The fina
   - `npm test`: 4 of 4 passed.
   - `npm run build`: 264.49 kB.
   - Searched the files to be committed for secrets: none (the example file has placeholders only).
-- **To do:** read the Week 1 report and map the stack decisions to it; run the git commands yourself after reading the diff.
+- **To do:** run the git commands yourself after reading the diff.
+  - Update 2026-12-02: done, PR #1 is merged.
 - **Decision:** Draft, needs human review
 - **Why:** Not decided yet. The human checks and finishes this entry.
 
@@ -267,6 +269,7 @@ Both drill descriptions are drafts and need human review. Drill 1 was planted by
   - Before committing:
     - Done (2026-11-26): created the branch `feat/a05-asset-list`; the work had been done on `main` (uncommitted).
     - Done (2026-11-26): `git add --renormalize .` was run after `.gitattributes` was added, and `git status` showed no line-ending-only changes.
+    - Update 2026-12-02: done, the branch was committed and merged in PR #3.
     - Both user-secrets (`DefaultConnection`, `TestConnection`) must point at `siteslend_app`. Without `TestConnection` (or `SITESLEND_TEST_CONNECTION`) `dotnet test` fails with a clear message.
   - Review:
     - Read the diff, especially the entity fields. The entities were written before `docs/erd.md` was added, so field lengths (`Name` 100, `AssetTag` 30, `Description` 500) and nullable `Description` were my assumptions. Compare them with `docs/erd.md`.
@@ -275,6 +278,7 @@ Both drill descriptions are drafts and need human review. Drill 1 was planted by
     - `[AllowAnonymous]` on `GET /api/assets` is temporary (A11), but the endpoint is public until then.
     - `dotnet test` cannot prove by itself that the dev database stayed untouched; the safety tests prove the test host's connection string and environment. Optionally compare row counts in `siteslend` before and after a run.
     - History: the commits before the `AppDbContext` follow-up do not build alone (see Commits above). The history was not rewritten, because the human does all git history changes. Decide whether that is acceptable for the pull request.
+      - Update 2026-12-02: resolved, PR #3 is one commit on main (c7053f1).
 - **Decision:** Draft, needs human review
 - **Why:** Not decided yet. The human checks and finishes this entry.
 
@@ -293,13 +297,67 @@ Both drill descriptions are drafts and need human review. Drill 1 was planted by
 - **Checks I ran:** `git log`, `git diff --stat`, `git branch -vv`, `gh auth status`. No build, lint or tests were run for this step.
 - **To do:**
   - Read PR #3 on GitHub and fix anything in the description that is wrong.
+    - Update 2026-12-02: PR #3 is merged (c7053f1).
   - The test results in the PR body (14 of 14 API tests, 9 of 9 client tests, lint, build) were copied from Entry 7, not re-run. Re-run them if you want fresh numbers.
+    - Update 2026-12-02: re-run, API 14 of 14, client 9 of 9, lint and build clean.
   - The agent read the diff stat and one controller, not the whole diff. It did not scan the diff for secrets, so the PR line "No secrets or real data" is unverified. Check the diff yourself.
+    - Update 2026-12-02: a keyword scan of tracked files, except the lock file and the generated ui folder, found no real secrets.
   - Decide how to merge. The agent suggested a squash merge because earlier commits do not build alone (see Entry 7).
+    - Update 2026-12-02: PR #3 is merged (c7053f1).
   - Tick the unchecked test-plan item (look at `/assets` at desktop and phone width) before or after merging.
   - Entry 7 still says "Draft, needs human review", and its "history" decision is still open.
   - `ai-use-log-backup.md` (gitignored) was not refreshed. Copy this log over it if you keep using it.
   - If VS Code has this file open with unsaved edits, it may show "content of the file is newer" (see Entry 9). Use **File: Revert File**, never Overwrite.
+- **Decision:** Draft, needs human review
+- **Why:** Not decided yet. The human checks and finishes this entry.
+
+#### Entry 12
+
+- **Date:** 2026-12-02
+- **Task:** A05 (align the two tables with `docs/erd.md` v2)
+- **Tool:** Claude Code
+- **What I asked (short):** The code did not match `docs/erd.md` (ERD v2). The ERD is the source of truth and must not be edited. Plan first, wait for my approval, show the migration before it is applied to any database, do not weaken any test, and never run `git commit` or `git push`. I approved all 7 differences in one migration (option A).
+- **What it produced or changed:**
+  - The 7 differences it fixed:
+    - `AssetUnit.Name` added (required, `varchar(120)`, no unique rule).
+    - `AssetCategory.CreatedAt` added (`timestamptz`, required).
+    - Unique index on `upper(AssetTag)` instead of a plain unique index on `AssetTag`.
+    - Unique index on `lower(Name)` WHERE `IsActive` for categories instead of a plain unique index on `Name`.
+    - CHECK constraint on `Condition` (`Good`, `Fair`, `Damaged`).
+    - CHECK constraint on `State` (`Available`, `Reserved`, `Assigned`, `UnderRepair`, `Archived`).
+    - Index on `AssetUnits(State)`.
+  - API (`api/`):
+    - `Entities/AssetUnit.cs`, `Entities/AssetCategory.cs`, both configurations in `Data/Configurations/`.
+    - `Dtos/AssetUnitDto.cs` and `Services/AssetService.cs`: the response now has `name`. `createdAt`, `version` and `categoryId` are still not sent.
+    - `Data/DbSeeder.cs`: every unit has a clearly fake name, such as "Demo Laptop 01".
+  - Migration `AlignWithErdV2` (generated, then edited by hand):
+    - EF Core and Npgsql cannot describe expression indexes, so the two new unique indexes are created with `migrationBuilder.Sql`. I removed the two plain `HasIndex` lines from the model so the model and the database agree. The generated `DropIndex` calls were kept, so each old index is dropped once, and `Down` recreates each old index once.
+    - The generator wanted `defaultValue: ""` and a year 0001 date for the new required columns. I replaced that with: add the column as optional, fill existing rows (`Name` gets the row's `AssetTag`, `CreatedAt` gets `now()`), then make it required.
+    - No `suppressTransaction` and no `CONCURRENTLY`, so the whole migration runs in one transaction.
+  - Tests:
+    - New `AssetSchemaTests` (8 tests). They insert rows with parameterized SQL so EF Core cannot stop a bad value first, and they check the PostgreSQL error code: missing name, name of 120 and 121 characters, missing `CreatedAt`, bad `Condition`, bad `State`, a tag that differs only by case, a category name that differs only by case, and an inactive category that does not block its name.
+    - Changed expected values, with the reason: the 7 field list in `Get_assets_does_not_expose_internal_fields` (`name` is now a public field, a `createdAt` check was added, the `version`, `categoryId` and `xmin` checks stayed). `Get_assets_returns_200...` also checks the names. `DbSeederTests` also checks names and `CreatedAt`. No assertion was removed or loosened.
+  - Client (`client/`):
+    - `asset.model.ts`, `asset-list.html`, `asset-list.spec.ts`. The first column is now "Asset", with the name as the main text and the tag next to it, in the table and in the phone cards. One new test. No new Spartan component, and only semantic colour tokens.
+  - Not touched: `docs/erd.md`, `README.md`, `asset-list.ts`.
+- **Checks I ran:**
+  - `dotnet build`: 0 warnings, 0 errors.
+  - `dotnet format --verify-no-changes`: exit code 0.
+  - `dotnet test`: 22 of 22 passed (14 old, 8 new). This also applied the migration to `siteslend_test`.
+  - `npm run lint`: clean.
+  - `npm test -- --watch=false`: 10 of 10 passed (9 old, 1 new).
+  - `npm run build`: passed (initial 305.16 kB, `asset-list` chunk 21.52 kB).
+  - `dotnet ef database update --project api` on `siteslend`, with the 12 existing rows still there: `Done.` I then ran two read only queries in pgAdmin (I did not run them myself).
+    - Result: not recorded by the agent. Fill in what you saw. Expected: every `Name` equal to its `AssetTag`, and every category `CreatedAt` at the migration time.
+  - After I cleared the two tables and restarted the API, `GET /api/assets?page=1&pageSize=3` returned 200, 3 items with `name` (for example "Demo Docking Station 01") and `totalCount` 12.
+  - Not checked: `/assets` in a browser at desktop and phone width. The agent did not open the page.
+- **To do:**
+  - Read the migration file once more, and the diff of `AppDbContextModelSnapshot.cs` (the tool wrote it with CRLF line endings, and Git converts them under `.gitattributes`).
+  - Look at `/assets` in a browser at desktop and phone width. Check that a long name wraps and that the tag stays readable.
+  - This answers the review item in Entry 7 about field sizes: the lengths (`Name` 100, `AssetTag` 30, `Description` 500) match `docs/erd.md`.
+  - ERD rules that are not in the database and have no code yet, because there is no create or edit endpoint: the tag is stored in uppercase with a 3 to 30 character format, and a category must be active when a unit is created. They need server side validation when those endpoints are built.
+  - The dev database `siteslend` was migrated with real rows, and the `Down` method was not run or tested. If you ever roll back, `Name` and `CreatedAt` are dropped.
+  - `ai-use-log-backup.md` (gitignored) is still out of date.
 - **Decision:** Draft, needs human review
 - **Why:** Not decided yet. The human checks and finishes this entry.
 
@@ -419,10 +477,28 @@ Both drill descriptions are drafts and need human review. Drill 1 was planted by
   - Follow-ups, at the human's request:
     - Renamed the root `ai-use-log.md` to `ai-use-log-backup.md` (a rename, nothing deleted), then replaced its content with a copy of this log. It is a snapshot: it must be copied again after every change to this log.
     - Added `/ai-use-log-backup.md` to `.gitignore` (CRLF kept, not committed yet), so the backup is never committed.
+      - Update 2026-12-02: the .gitignore line is committed.
     - Updated Entries 7 and 9 with the commits, the `AppDbContext` follow-up commit, the backup and `.gitignore` change, and this save problem, then refreshed the backup.
   - VS Code showed "Failed to save 'ai-use-log.md': The content of the file is newer". Cause: the agent changed the file on disk while the editor tab held an older copy with unsaved edits. Nothing else was rewriting the file. Fix: **File: Revert File** (reloads the disk version, loses no agent changes). Never choose Overwrite, because it would put the old version back. To avoid it: save or close the tab before the agent edits this file. A copy of the rewritten log was also saved in the agent's scratchpad (it may be cleared on reboot).
 - **Checks I ran:** none run (documentation only, no code). Compared the previous committed version with the new one by script: the 8 old entries, corrections 5 to 9 and both drills are all present, every number and every code term from the old log is still there (except `docs/ERD`, reworded on purpose), and the new Entry 9 is the only addition.
 - **To do:** compare against `git diff` and the temporary file to confirm no facts were lost or changed; check the preview in VS Code; commit `.gitignore` (for example `chore: ignore the local AI use log backup`); delete `ai-use-log-backup.md` when you no longer need it; keep the backup in sync by copying this log over it after each edit.
+  - Update 2026-12-02: the .gitignore line is committed.
+- **Decision:** Draft, needs human review
+- **Why:** Not decided yet. The human checks and finishes this entry.
+
+#### Entry 11
+
+- **Date:** 2026-12-02
+- **Task:** Docs
+- **Tool:** Claude Code
+- **What I asked (short):** Clean up this log after a scan of what is outside the repo scope or outdated. I approved the plan and the exact text first.
+- **What it produced or changed:**
+  - Edited only `docs/ai-use-log.md`. No code or config changed.
+  - Removed two lines outside the repo scope, both in Entry 4.
+  - Added "Update 2026-12-02" lines under outdated items in Entries 1, 4, 7, 9 and 10. The original text was kept.
+  - Filled the two A02 correction slots (Corrections 3 and 4). The A01 slots were left empty.
+- **Checks I ran:** Read `git diff` of this file. The only lines with content that were removed are the two above. The other deleted lines in the diff are empty slots in Corrections 3 and 4 that were filled in. No build, lint or tests (documentation only).
+- **To do:** compare against `git diff`; copy this log over `ai-use-log-backup.md` if you keep using it.
 - **Decision:** Draft, needs human review
 - **Why:** Not decided yet. The human checks and finishes this entry.
 

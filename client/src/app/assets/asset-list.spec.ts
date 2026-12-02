@@ -7,8 +7,8 @@ import { AssetList } from './asset-list';
 const URL = '/api/assets?page=1&pageSize=20';
 
 const assets: Asset[] = [
-  { id: '1', assetTag: 'LAP-0001', categoryName: 'Laptops', description: '14-inch demo laptop', condition: 'Good', state: 'Available' },
-  { id: '2', assetTag: 'LAP-0004', categoryName: 'Laptops', description: null, condition: 'Damaged', state: 'UnderRepair' },
+  { id: '1', assetTag: 'LAP-0001', name: 'Demo Laptop 01', categoryName: 'Laptops', description: '14-inch demo laptop', condition: 'Good', state: 'Available' },
+  { id: '2', assetTag: 'LAP-0004', name: 'Demo Laptop 04', categoryName: 'Laptops', description: null, condition: 'Damaged', state: 'UnderRepair' },
 ];
 
 const result = (items: Asset[]): PagedResult<Asset> => ({
@@ -52,17 +52,35 @@ describe('AssetList', () => {
     expect(page().querySelector('[role="status"]')).toBeNull();
 
     const headers = Array.from(page().querySelectorAll('thead th')).map((th) => th.textContent?.trim());
-    expect(headers).toEqual(['Asset tag', 'Category', 'Description', 'Condition', 'State']);
+    expect(headers).toEqual(['Asset', 'Category', 'Description', 'Condition', 'State']);
     expect(page().querySelectorAll('thead th[scope="col"]').length).toBe(5);
 
     const rows = page().querySelectorAll('tbody tr');
     expect(rows.length).toBe(2);
+    expect(rows[0].textContent).toContain('Demo Laptop 01');
     expect(rows[0].textContent).toContain('LAP-0001');
     expect(rows[0].textContent).toContain('14-inch demo laptop');
     expect(rows[1].textContent).toContain('No description');
 
     expect(page().querySelectorAll('ul li').length).toBe(2);
     expect(page().textContent).toContain('Showing 2 of 2 assets');
+  });
+
+  it('shows the name as the main text with the asset tag next to it, in the table and in the cards', async () => {
+    const { fixture, http, page } = await setup();
+
+    http.expectOne(URL).flush(result(assets));
+    await fixture.whenStable();
+
+    const texts = (root: Element) => Array.from(root.querySelectorAll('span')).map((s) => s.textContent?.trim());
+
+    // Table: the row header holds the name first, then the tag.
+    const rowHeader = page().querySelector('tbody tr th[scope="row"]') as HTMLElement;
+    expect(texts(rowHeader)).toEqual(['Demo Laptop 01', 'LAP-0001']);
+
+    // Phone card: the first nested div holds the same pair.
+    const cardTitle = page().querySelector('ul li div > div') as HTMLElement;
+    expect(texts(cardTitle)).toEqual(['Demo Laptop 01', 'LAP-0001']);
   });
 
   it('shows the state as text and an icon, not colour alone', async () => {

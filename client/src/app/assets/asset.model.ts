@@ -6,6 +6,7 @@ export type AssetState = 'Available' | 'Reserved' | 'Assigned' | 'UnderRepair' |
 export interface Asset {
   id: string;
   assetTag: string;
+  name: string;
   categoryName: string;
   description: string | null;
   condition: AssetCondition;

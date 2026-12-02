@@ -43,8 +43,12 @@ public class AssetsEndpointTests(DatabaseFixture database)
 
         var laptop = page.Items.Single(i => i.AssetTag == "LAP-0004");
         Assert.Equal("Laptops", laptop.CategoryName);
+        Assert.Equal("Demo Laptop 04", laptop.Name);
         Assert.Equal(AssetCondition.Damaged, laptop.Condition);
         Assert.Equal(AssetState.UnderRepair, laptop.State);
+
+        // ERD v2: every unit has a name, so the list never shows a blank row.
+        Assert.All(page.Items, i => Assert.False(string.IsNullOrWhiteSpace(i.Name)));
     }
 
     [Fact]
@@ -57,10 +61,11 @@ public class AssetsEndpointTests(DatabaseFixture database)
         Assert.DoesNotContain("version", raw, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("categoryId", raw, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("xmin", raw, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("createdAt", raw, StringComparison.OrdinalIgnoreCase);
 
-        // Strongest check: every item has exactly the six public fields, nothing more.
+        // Strongest check: every item has exactly the seven public fields, nothing more.
         using var document = JsonDocument.Parse(raw);
-        var expected = new[] { "assetTag", "categoryName", "condition", "description", "id", "state" };
+        var expected = new[] { "assetTag", "categoryName", "condition", "description", "id", "name", "state" };
         foreach (var item in document.RootElement.GetProperty("items").EnumerateArray())
         {
             Assert.Equal(expected, item.EnumerateObject().Select(p => p.Name).Order(StringComparer.Ordinal));

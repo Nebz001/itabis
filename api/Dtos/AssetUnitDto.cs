@@ -6,6 +6,7 @@ namespace SitesLend.Api.Dtos;
 public record AssetUnitDto(
     Guid Id,
     string AssetTag,
+    string Name,
     string CategoryName,
     string? Description,
     AssetCondition Condition,

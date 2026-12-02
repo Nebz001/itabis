@@ -17,7 +17,7 @@ public class AssetService(AppDbContext db) : IAssetService
             .OrderBy(u => u.AssetTag)
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
-            .Select(u => new AssetUnitDto(u.Id, u.AssetTag, u.Category.Name, u.Description, u.Condition, u.State))
+            .Select(u => new AssetUnitDto(u.Id, u.AssetTag, u.Name, u.Category.Name, u.Description, u.Condition, u.State))
             .ToListAsync(cancellationToken);
 
         return new PagedResult<AssetUnitDto>(items, totalCount, page, pageSize);

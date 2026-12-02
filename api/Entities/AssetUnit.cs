@@ -6,6 +6,9 @@ public class AssetUnit
 
     public required string AssetTag { get; set; }
 
+    /// <summary>Short display name, such as "Dell Latitude 5440". Required, at most 120 characters (ERD v2).</summary>
+    public required string Name { get; set; }
+
     public Guid CategoryId { get; set; }
 
     public AssetCategory Category { get; set; } = null!;

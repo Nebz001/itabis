@@ -21,18 +21,18 @@ public class DbSeeder(AppDbContext db)
         db.AssetCategories.AddRange(laptops, projectors, monitors, accessories);
 
         db.AssetUnits.AddRange(
-            Unit("LAP-0001", laptops, "14-inch demo laptop", AssetCondition.Good, AssetState.Available),
-            Unit("LAP-0002", laptops, "14-inch demo laptop", AssetCondition.Good, AssetState.Assigned),
-            Unit("LAP-0003", laptops, "15-inch demo laptop", AssetCondition.Fair, AssetState.Reserved),
-            Unit("LAP-0004", laptops, "15-inch demo laptop, cracked hinge", AssetCondition.Damaged, AssetState.UnderRepair),
-            Unit("PRJ-0001", projectors, "Short-throw demo projector", AssetCondition.Good, AssetState.Available),
-            Unit("PRJ-0002", projectors, "Demo projector, old lamp", AssetCondition.Fair, AssetState.Archived),
-            Unit("MON-0001", monitors, "24-inch demo monitor", AssetCondition.Good, AssetState.Available),
-            Unit("MON-0002", monitors, "24-inch demo monitor", AssetCondition.Good, AssetState.Assigned),
-            Unit("MON-0003", monitors, "27-inch demo monitor, dead pixels", AssetCondition.Damaged, AssetState.UnderRepair),
-            Unit("ACC-0001", accessories, "USB-C docking station", AssetCondition.Good, AssetState.Available),
-            Unit("ACC-0002", accessories, "HDMI cable, 3 m", AssetCondition.Fair, AssetState.Available),
-            Unit("ACC-0003", accessories, "Wireless presenter remote", AssetCondition.Good, AssetState.Reserved));
+            Unit("LAP-0001", "Demo Laptop 01", laptops, "14-inch demo laptop", AssetCondition.Good, AssetState.Available),
+            Unit("LAP-0002", "Demo Laptop 02", laptops, "14-inch demo laptop", AssetCondition.Good, AssetState.Assigned),
+            Unit("LAP-0003", "Demo Laptop 03", laptops, "15-inch demo laptop", AssetCondition.Fair, AssetState.Reserved),
+            Unit("LAP-0004", "Demo Laptop 04", laptops, "15-inch demo laptop, cracked hinge", AssetCondition.Damaged, AssetState.UnderRepair),
+            Unit("PRJ-0001", "Demo Projector 01", projectors, "Short-throw demo projector", AssetCondition.Good, AssetState.Available),
+            Unit("PRJ-0002", "Demo Projector 02", projectors, "Demo projector, old lamp", AssetCondition.Fair, AssetState.Archived),
+            Unit("MON-0001", "Demo Monitor 01", monitors, "24-inch demo monitor", AssetCondition.Good, AssetState.Available),
+            Unit("MON-0002", "Demo Monitor 02", monitors, "24-inch demo monitor", AssetCondition.Good, AssetState.Assigned),
+            Unit("MON-0003", "Demo Monitor 03", monitors, "27-inch demo monitor, dead pixels", AssetCondition.Damaged, AssetState.UnderRepair),
+            Unit("ACC-0001", "Demo Docking Station 01", accessories, "USB-C docking station", AssetCondition.Good, AssetState.Available),
+            Unit("ACC-0002", "Demo HDMI Cable 01", accessories, "HDMI cable, 3 m", AssetCondition.Fair, AssetState.Available),
+            Unit("ACC-0003", "Demo Presenter Remote 01", accessories, "Wireless presenter remote", AssetCondition.Good, AssetState.Reserved));
 
         await db.SaveChangesAsync(cancellationToken);
     }
@@ -63,10 +63,11 @@ public class DbSeeder(AppDbContext db)
         }
     }
 
-    private static AssetUnit Unit(string tag, AssetCategory category, string description, AssetCondition condition, AssetState state)
+    private static AssetUnit Unit(string tag, string name, AssetCategory category, string description, AssetCondition condition, AssetState state)
         => new()
         {
             AssetTag = tag,
+            Name = name,
             Category = category,
             Description = description,
             Condition = condition,

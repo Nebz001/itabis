@@ -12,9 +12,11 @@ public class AssetCategoryConfiguration : IEntityTypeConfiguration<AssetCategory
         builder.Property(c => c.Id).ValueGeneratedNever();
 
         builder.Property(c => c.Name).IsRequired().HasMaxLength(100);
-        builder.HasIndex(c => c.Name).IsUnique();
+        // The unique index on lower("Name") among active categories (ERD 6.1) is created with SQL in the
+        // AlignWithErdV2 migration, because EF Core and Npgsql cannot describe expression indexes. EF does not know it.
 
         builder.Property(c => c.Description).HasMaxLength(500);
         builder.Property(c => c.IsActive).IsRequired();
+        builder.Property(c => c.CreatedAt).IsRequired();
     }
 }

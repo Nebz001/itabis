@@ -27,6 +27,9 @@ namespace SitesLend.Api.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid");
 
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<string>("Description")
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
@@ -40,9 +43,6 @@ namespace SitesLend.Api.Migrations
                         .HasColumnType("character varying(100)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("Name")
-                        .IsUnique();
 
                     b.ToTable("AssetCategories");
                 });
@@ -72,6 +72,11 @@ namespace SitesLend.Api.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
 
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)");
+
                     b.Property<string>("State")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -85,12 +90,16 @@ namespace SitesLend.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AssetTag")
-                        .IsUnique();
-
                     b.HasIndex("CategoryId");
 
-                    b.ToTable("AssetUnits");
+                    b.HasIndex("State");
+
+                    b.ToTable("AssetUnits", t =>
+                        {
+                            t.HasCheckConstraint("CK_AssetUnits_Condition", "\"Condition\" IN ('Good', 'Fair', 'Damaged')");
+
+                            t.HasCheckConstraint("CK_AssetUnits_State", "\"State\" IN ('Available', 'Reserved', 'Assigned', 'UnderRepair', 'Archived')");
+                        });
                 });
 
             modelBuilder.Entity("SitesLend.Api.Entities.AssetUnit", b =>

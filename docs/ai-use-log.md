@@ -361,6 +361,26 @@ Both drill descriptions are drafts and need human review. Drill 1 was planted by
 - **Decision:** Draft, needs human review
 - **Why:** Not decided yet. The human checks and finishes this entry.
 
+#### Entry 13
+
+- **Date:** 2026-12-03
+- **Task:** A05 follow-up (task ID to confirm)
+- **Tool:** Claude Code
+- **What I asked (short):** Update the assets page to include another column for the asset tag. I approved the plan ("go") first.
+- **What it produced or changed:**
+  - `client/src/app/assets/asset-list.html`: the desktop table now has six columns. The first header is "Name" (was "Asset"), followed by a new "Asset tag" column in monospace. The tag is no longer beside the name in the table. The name is still the row header. No new Spartan component.
+  - `client/src/app/assets/asset-list.spec.ts`: expected headers and column count updated for the new layout, and the name and tag test now checks that the tag is in the cell after the name. The phone card check is unchanged.
+  - Not changed: phone cards, sort order, API, database.
+- **Checks I ran:**
+  - `npm test -- --watch=false`: 10 of 10 passed.
+  - `npm run lint`: clean.
+  - `npm run build`: passed (initial 305.16 kB, `asset-list` chunk 21.44 kB).
+  - Not checked: the page in a browser. The agent did not open it.
+- **To do:**
+  - Look at `/assets` at about 768px wide and wider: check that the description wraps and there is no sideways scrolling. Check the phone layout too.
+- **Decision:** Draft, needs human review
+- **Why:** Not decided yet. The human checks and finishes this entry.
+
 ## Setup (task ID to confirm)
 
 ### Entries

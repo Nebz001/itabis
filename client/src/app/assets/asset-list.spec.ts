@@ -52,8 +52,8 @@ describe('AssetList', () => {
     expect(page().querySelector('[role="status"]')).toBeNull();
 
     const headers = Array.from(page().querySelectorAll('thead th')).map((th) => th.textContent?.trim());
-    expect(headers).toEqual(['Asset', 'Category', 'Description', 'Condition', 'State']);
-    expect(page().querySelectorAll('thead th[scope="col"]').length).toBe(5);
+    expect(headers).toEqual(['Name', 'Asset tag', 'Category', 'Description', 'Condition', 'State']);
+    expect(page().querySelectorAll('thead th[scope="col"]').length).toBe(6);
 
     const rows = page().querySelectorAll('tbody tr');
     expect(rows.length).toBe(2);
@@ -66,7 +66,7 @@ describe('AssetList', () => {
     expect(page().textContent).toContain('Showing 2 of 2 assets');
   });
 
-  it('shows the name as the main text with the asset tag next to it, in the table and in the cards', async () => {
+  it('shows the asset tag in its own table column, and next to the name in the cards', async () => {
     const { fixture, http, page } = await setup();
 
     http.expectOne(URL).flush(result(assets));
@@ -74,11 +74,12 @@ describe('AssetList', () => {
 
     const texts = (root: Element) => Array.from(root.querySelectorAll('span')).map((s) => s.textContent?.trim());
 
-    // Table: the row header holds the name first, then the tag.
+    // Table: the row header holds only the name, and the tag is the cell after it.
     const rowHeader = page().querySelector('tbody tr th[scope="row"]') as HTMLElement;
-    expect(texts(rowHeader)).toEqual(['Demo Laptop 01', 'LAP-0001']);
+    expect(rowHeader.textContent?.trim()).toBe('Demo Laptop 01');
+    expect(rowHeader.nextElementSibling?.textContent?.trim()).toBe('LAP-0001');
 
-    // Phone card: the first nested div holds the same pair.
+    // Phone card: the first nested div holds the name, then the tag.
     const cardTitle = page().querySelector('ul li div > div') as HTMLElement;
     expect(texts(cardTitle)).toEqual(['Demo Laptop 01', 'LAP-0001']);
   });

@@ -1,6 +1,6 @@
-using SitesLend.Api.Entities;
+using Itabis.Api.Entities;
 
-namespace SitesLend.Api.Dtos;
+namespace Itabis.Api.Dtos;
 
 /// <summary>What the asset list shows. Never carries CategoryId, Version or other internals.</summary>
 public record AssetUnitDto(

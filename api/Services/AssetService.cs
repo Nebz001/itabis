@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using SitesLend.Api.Data;
-using SitesLend.Api.Dtos;
+using Itabis.Api.Data;
+using Itabis.Api.Dtos;
 
-namespace SitesLend.Api.Services;
+namespace Itabis.Api.Services;
 
 public class AssetService(AppDbContext db) : IAssetService
 {

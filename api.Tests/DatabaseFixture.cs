@@ -4,18 +4,18 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
-using SitesLend.Api.Data;
+using Itabis.Api.Data;
 
-namespace SitesLend.Api.Tests;
+namespace Itabis.Api.Tests;
 
 /// <summary>
-/// One API host (environment "Testing") and one real PostgreSQL test database (siteslend_test)
-/// shared by the tests in the "Database" collection. The connection string comes from the SITESLEND_TEST_CONNECTION
+/// One API host (environment "Testing") and one real PostgreSQL test database (itabis_test)
+/// shared by the tests in the "Database" collection. The connection string comes from the ITABIS_TEST_CONNECTION
 /// environment variable, or from the API user-secret ConnectionStrings:TestConnection.
 /// </summary>
 public sealed class DatabaseFixture : IAsyncLifetime
 {
-    public const string TestDatabaseName = "siteslend_test";
+    public const string TestDatabaseName = "itabis_test";
 
     private WebApplicationFactory<Program>? _factory;
 
@@ -48,7 +48,7 @@ public sealed class DatabaseFixture : IAsyncLifetime
             builder.UseSetting("ConnectionStrings:DefaultConnection", connectionString);
         });
 
-        // Applies the real migrations (and creates siteslend_test if it does not exist yet).
+        // Applies the real migrations (and creates itabis_test if it does not exist yet).
         using var scope = CreateScope();
         await scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.MigrateAsync();
     }
@@ -70,7 +70,7 @@ public sealed class DatabaseFixture : IAsyncLifetime
 
     private static string ReadConnectionString()
     {
-        var fromEnvironment = Environment.GetEnvironmentVariable("SITESLEND_TEST_CONNECTION");
+        var fromEnvironment = Environment.GetEnvironmentVariable("ITABIS_TEST_CONNECTION");
         if (!string.IsNullOrWhiteSpace(fromEnvironment))
         {
             return fromEnvironment;
@@ -85,9 +85,9 @@ public sealed class DatabaseFixture : IAsyncLifetime
         }
 
         throw new InvalidOperationException(
-            "No test database configured. Set the SITESLEND_TEST_CONNECTION environment variable or run: " +
+            "No test database configured. Set the ITABIS_TEST_CONNECTION environment variable or run: " +
             "dotnet user-secrets set \"ConnectionStrings:TestConnection\" " +
-            "\"Host=localhost;Port=5432;Database=siteslend_test;Username=siteslend_app;Password=YOUR_PASSWORD\" --project api");
+            "\"Host=localhost;Port=5432;Database=itabis_test;Username=itabis_app;Password=YOUR_PASSWORD\" --project api");
     }
 }
 

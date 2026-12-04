@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using SitesLend.Api.Entities;
+using Itabis.Api.Entities;
 
-namespace SitesLend.Api.Data;
+namespace Itabis.Api.Data;
 
 /// <summary>Development sample data. Synthetic only. Program.cs calls it in Development only.</summary>
 public class DbSeeder(AppDbContext db)

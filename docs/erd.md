@@ -1,4 +1,4 @@
-# SitesLend: Entity Relationship Diagram and Data Dictionary
+# ITABIS: Entity Relationship Diagram and Data Dictionary
 
 | Item | Detail |
 |---|---|
@@ -182,7 +182,7 @@ Conventions for every table:
 | Column | Type | Null | Key | Rule or meaning |
 |---|---|---|---|---|
 | Id | uuid | No | PK | |
-| Email | varchar(256) | No | UQ (normalized) | Also used as UserName for login. Synthetic addresses only, such as `requester1@siteslend.test`. |
+| Email | varchar(256) | No | UQ (normalized) | Also used as UserName for login. Synthetic addresses only, such as `requester1@itabis.test`. |
 | PasswordHash | text | No | | Hashed by Identity. Never plain text. |
 | DisplayName | varchar(100) | No | | Shown in lists and history. |
 | IsActive | boolean | No | | False blocks login. Accounts are deactivated, never deleted. |
@@ -412,7 +412,7 @@ A fully normalized model would not store these. They are kept on purpose, and ea
 
 ## 11. Scenario walkthrough
 
-Synthetic users: **Requester One** (`requester1@siteslend.test`), **Custodian One** (`custodian1@siteslend.test`). Unit: `LAP-0003`, "Dell Latitude 5440", Available, Good.
+Synthetic users: **Requester One** (`requester1@itabis.test`), **Custodian One** (`custodian1@itabis.test`). Unit: `LAP-0003`, "Dell Latitude 5440", Available, Good.
 
 | Step | Action | Rows written | Request | Loan | Unit State, Condition |
 |---|---|---|---|---|---|

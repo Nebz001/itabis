@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="api.Tests/Itabis.Api.Tests.csproj" />
+  <Project Path="api/Itabis.Api.csproj" />
+</Solution>

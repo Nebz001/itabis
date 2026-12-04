@@ -1,4 +1,4 @@
-# SitesLend
+# ITABIS
 
 IT asset borrowing and inventory system (OJT project GT-OJT-01). Training project: use synthetic data only.
 
@@ -12,7 +12,7 @@ Status: runnable skeleton (task A03). There is no login and there are no feature
 | `api.Tests/` | xUnit tests using WebApplicationFactory |
 | `client/` | Angular 22 app (strict mode) with Tailwind CSS 4 |
 | `docs/` | Design docs, `db-setup.sql` (optional limited database user), AI use log |
-| `SitesLend.slnx` | Solution file for `api/` and `api.Tests/` |
+| `Itabis.slnx` | Solution file for `api/` and `api.Tests/` |
 
 Rules for AI coding agents are in `AGENTS.md` and `CLAUDE.md`.
 
@@ -27,15 +27,15 @@ Rules for AI coding agents are in `AGENTS.md` and `CLAUDE.md`.
 
 ### 1. Create the database
 
-In pgAdmin, connected as a superuser (`postgres`), run `docs/db-setup.sql` once. It creates the `siteslend_app` login (no superuser, no create-database, no create-role) and two empty databases owned by it: `siteslend` (the app) and `siteslend_test` (the tests). Replace the password placeholder first and run the two `CREATE DATABASE` statements one at a time. The app and the tests connect as `siteslend_app` only, never as `postgres`.
+In pgAdmin, connected as a superuser (`postgres`), run `docs/db-setup.sql` once. It creates the `itabis_app` login (no superuser, no create-database, no create-role) and two empty databases owned by it: `itabis` (the app) and `itabis_test` (the tests). Replace the password placeholder first and run the two `CREATE DATABASE` statements one at a time. The app and the tests connect as `itabis_app` only, never as `postgres`.
 
 ### 2. Give the API its connection string (user-secrets)
 
 The connection string is never stored in a committed file. Store it in .NET user-secrets, which keeps it in your user profile outside the repository:
 
 ```bash
-dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=siteslend;Username=siteslend_app;Password=YOUR_PASSWORD" --project api
-dotnet user-secrets set "ConnectionStrings:TestConnection" "Host=localhost;Port=5432;Database=siteslend_test;Username=siteslend_app;Password=YOUR_PASSWORD" --project api
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=itabis;Username=itabis_app;Password=YOUR_PASSWORD" --project api
+dotnet user-secrets set "ConnectionStrings:TestConnection" "Host=localhost;Port=5432;Database=itabis_test;Username=itabis_app;Password=YOUR_PASSWORD" --project api
 ```
 
 Replace `YOUR_PASSWORD` with the password you chose in `docs/db-setup.sql`. Never put the real password in a committed file. The second secret is used only by `dotnet test` (see Test, lint and format).
@@ -44,7 +44,7 @@ Replace `YOUR_PASSWORD` with the password you chose in `docs/db-setup.sql`. Neve
 
 ### 3. Create the tables
 
-Schema changes happen only through EF Core migrations. This creates the asset tables in the `siteslend` database:
+Schema changes happen only through EF Core migrations. This creates the asset tables in the `itabis` database:
 
 ```bash
 dotnet ef database update --project api
@@ -102,20 +102,20 @@ The asset list is at <http://localhost:4200/assets> (also linked in the page hea
 | Test the client | `cd client && npm test` |
 | Lint the client | `cd client && npm run lint` |
 
-`dotnet test` needs PostgreSQL running and touches only `siteslend_test`, never your dev database `siteslend`. Every API test, including the health tests, runs with the environment set to `Testing` (no user-secrets for the app, no sample-data seeder) and uses the `TestConnection` user-secret from step 2. The test database must already exist (created by `docs/db-setup.sql`, because `siteslend_app` cannot create databases). The tests apply the migrations to it themselves and empty its tables, so they refuse to run against any database that is not named exactly `siteslend_test`, and a test fails if the test host uses another one.
+`dotnet test` needs PostgreSQL running and touches only `itabis_test`, never your dev database `itabis`. Every API test, including the health tests, runs with the environment set to `Testing` (no user-secrets for the app, no sample-data seeder) and uses the `TestConnection` user-secret from step 2. The test database must already exist (created by `docs/db-setup.sql`, because `itabis_app` cannot create databases). The tests apply the migrations to it themselves and empty its tables, so they refuse to run against any database that is not named exactly `itabis_test`, and a test fails if the test host uses another one.
 
-Instead of the user-secret you can set the environment variable `SITESLEND_TEST_CONNECTION` to the same value. Client tests need no database.
+Instead of the user-secret you can set the environment variable `ITABIS_TEST_CONNECTION` to the same value. Client tests need no database.
 
 ## Troubleshooting
 
 - **Home page says "Can't reach the API", but the API is running.** Run the API with `--launch-profile https`. The dev proxy targets `https://localhost:7029`.
 - **Browser warns about the certificate.** Run `dotnet dev-certs https --trust` and restart the browser.
-- **`database: "down"` although PostgreSQL is running.** Check that the user-secret exists and matches the user (`siteslend_app`) and password you set in `docs/db-setup.sql`: `dotnet user-secrets list --project api` (this prints the value, so don't share your screen).
-- **`role "…" does not exist`.** The `Username` in the user-secret is misspelled or not a real role. It should be `siteslend_app`. Set the secret again (step 2).
-- **"password authentication failed".** The password in the user-secret differs from the one you set for `siteslend_app` in `docs/db-setup.sql`, or the secret has none. Set the secret again (step 2).
-- **`database "siteslend" does not exist`.** Run `docs/db-setup.sql` (step 1).
+- **`database: "down"` although PostgreSQL is running.** Check that the user-secret exists and matches the user (`itabis_app`) and password you set in `docs/db-setup.sql`: `dotnet user-secrets list --project api` (this prints the value, so don't share your screen).
+- **`role "…" does not exist`.** The `Username` in the user-secret is misspelled or not a real role. It should be `itabis_app`. Set the secret again (step 2).
+- **"password authentication failed".** The password in the user-secret differs from the one you set for `itabis_app` in `docs/db-setup.sql`, or the secret has none. Set the secret again (step 2).
+- **`database "itabis" does not exist`.** Run `docs/db-setup.sql` (step 1).
 - **Assets page is empty, or the API log says `Development seeding skipped`.** The tables are missing. Run `dotnet ef database update --project api` (step 3), then restart the API.
-- **`No test database configured`.** Set the `TestConnection` user-secret or `SITESLEND_TEST_CONNECTION` (see Test, lint and format).
+- **`No test database configured`.** Set the `TestConnection` user-secret or `ITABIS_TEST_CONNECTION` (see Test, lint and format).
 - **To see the exact reason a connection failed,** run `dotnet test --filter "FullyQualifiedName~database_up" --logger "console;verbosity=detailed"` and look for the `Npgsql.PostgresException` line. It never contains a password.
 
 ## Rules for contributors

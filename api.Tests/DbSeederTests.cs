@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using SitesLend.Api.Data;
+using Itabis.Api.Data;
 
-namespace SitesLend.Api.Tests;
+namespace Itabis.Api.Tests;
 
 // Needs a reachable PostgreSQL and a test database connection (see DatabaseFixture).
 [Collection("Database")]

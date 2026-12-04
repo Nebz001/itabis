@@ -1,10 +1,10 @@
-# AGENTS.md: SitesLend
+# AGENTS.md: ITABIS
 
 Rules for any AI coding agent working in this repository. A human (the OJT trainee) owns every decision. You are a supervised helper, not an approver.
 
 ## 1. Project
 
-SitesLend is an IT asset borrowing and inventory system (OJT project GT-OJT-01).
+ITABIS is an IT asset borrowing and inventory system (OJT project GT-OJT-01).
 
 - **Requester:** sees available items, submits and cancels their own requests, sees only their own history.
 - **Custodian:** manages assets, approves or rejects requests (never their own), releases items and records returns.

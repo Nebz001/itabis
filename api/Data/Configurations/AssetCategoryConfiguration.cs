@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using SitesLend.Api.Entities;
+using Itabis.Api.Entities;
 
-namespace SitesLend.Api.Data.Configurations;
+namespace Itabis.Api.Data.Configurations;
 
 public class AssetCategoryConfiguration : IEntityTypeConfiguration<AssetCategory>
 {

@@ -1,4 +1,4 @@
-# AI use log: SitesLend
+# AI use log: ITABIS
 
 One entry per AI assisted task. The agent may draft an entry, but the human checks and finishes it.
 
@@ -555,6 +555,28 @@ Both drill descriptions are drafts and need human review. Drill 1 was planted by
   - No code or config changed. Only this entry was added.
 - **Checks I ran:** file listing, text search and reading the files. No build, lint or tests. The "what happens if removed" notes were not tried out.
 - **To do:** check the explanation against the code.
+- **Decision:** Draft, needs human review
+- **Why:** Not decided yet. The human checks and finishes this entry.
+
+#### Entry 16
+
+- **Date:** 2026-12-04
+- **Task:** Rename the project from SitesLend to ITABIS (task ID to confirm)
+- **Tool:** Claude Code
+- **What I asked (short):** List every use of the old name, wait for my OK, then rename it, rebuild and test. Keep the `UserSecretsId`. No commits or pushes.
+- **What it produced or changed:**
+  - Renamed the solution and both `.csproj` files, the C# namespaces (including migrations and the model snapshot), the Angular project, the UI titles, and the database, login and environment variable names in code and docs.
+  - Changed only the title of this log. Past entries, `ai-use-log-backup.md` and `.claude/settings.local.json` still use the old name.
+  - **Not done by the AI:** `AGENTS.md` (an `Edit` deny rule blocked it) and deleting `bin`, `obj` and `.angular` (an `rm -rf` deny rule blocked it).
+  - **Done by me (the human):** edited `AGENTS.md` lines 1 and 7, deleted the build folders and updated both user secrets (`DefaultConnection`, `TestConnection`).
+- **Checks I ran:**
+  - `dotnet build --no-incremental`: 0 warnings, 0 errors. `dotnet format --verify-no-changes`: clean.
+  - `dotnet test`: 22 of 22 **failed**: `Refusing to run: the test database must be "itabis_test" (got "siteslend_test")`. The `TestConnection` user secret still named the old database. Test logic was not changed to get round it.
+  - `dotnet ef migrations has-pending-model-changes`: no changes.
+  - Client: `npm run build` and `npm run lint` passed, `npm test` 10 of 10 passed.
+  - **Final run, after the user secrets were updated:** `dotnet build`: 0 warnings, 0 errors. `dotnet test`: 22 of 22 passed, 0 skipped. Client checks and format check were not rerun.
+  - Final search: the old name is only in past entries of this log, this entry, `ai-use-log-backup.md` and `.claude/settings.local.json`.
+- **To do:** review the diff, check the app in a browser, then commit.
 - **Decision:** Draft, needs human review
 - **Why:** Not decided yet. The human checks and finishes this entry.
 

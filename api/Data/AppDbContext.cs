@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using SitesLend.Api.Entities;
+using Itabis.Api.Entities;
 
-namespace SitesLend.Api.Data;
+namespace Itabis.Api.Data;
 
 public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {

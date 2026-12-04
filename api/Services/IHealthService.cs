@@ -1,6 +1,6 @@
-using SitesLend.Api.Dtos;
+using Itabis.Api.Dtos;
 
-namespace SitesLend.Api.Services;
+namespace Itabis.Api.Services;
 
 public interface IHealthService
 {

@@ -2,16 +2,16 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Npgsql;
-using SitesLend.Api.Data;
+using Itabis.Api.Data;
 
-namespace SitesLend.Api.Tests;
+namespace Itabis.Api.Tests;
 
 // Guards that keep the test host away from the dev database.
 [Collection("Database")]
 public class TestHostSafetyTests(DatabaseFixture database)
 {
     [Fact]
-    public void Test_host_uses_only_the_siteslend_test_database()
+    public void Test_host_uses_only_the_itabis_test_database()
     {
         using var scope = database.CreateScope();
         var connectionString = scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.GetConnectionString();

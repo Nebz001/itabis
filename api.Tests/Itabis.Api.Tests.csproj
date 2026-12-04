@@ -20,7 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\api\SitesLend.Api.csproj" />
+    <ProjectReference Include="..\api\Itabis.Api.csproj" />
   </ItemGroup>
 
 </Project>

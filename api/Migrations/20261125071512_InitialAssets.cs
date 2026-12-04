@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace SitesLend.Api.Migrations
+namespace Itabis.Api.Migrations
 {
     /// <inheritdoc />
     public partial class InitialAssets : Migration

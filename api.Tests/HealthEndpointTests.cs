@@ -1,8 +1,8 @@
 using System.Net;
 using System.Net.Http.Json;
-using SitesLend.Api.Dtos;
+using Itabis.Api.Dtos;
 
-namespace SitesLend.Api.Tests;
+namespace Itabis.Api.Tests;
 
 // Both tests run on the Testing host from DatabaseFixture, never on the dev database.
 [Collection("Database")]

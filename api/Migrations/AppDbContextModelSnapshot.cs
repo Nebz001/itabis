@@ -4,11 +4,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using SitesLend.Api.Data;
+using Itabis.Api.Data;
 
 #nullable disable
 
-namespace SitesLend.Api.Migrations
+namespace Itabis.Api.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     partial class AppDbContextModelSnapshot : ModelSnapshot
@@ -22,7 +22,7 @@ namespace SitesLend.Api.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("SitesLend.Api.Entities.AssetCategory", b =>
+            modelBuilder.Entity("Itabis.Api.Entities.AssetCategory", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid");
@@ -47,7 +47,7 @@ namespace SitesLend.Api.Migrations
                     b.ToTable("AssetCategories");
                 });
 
-            modelBuilder.Entity("SitesLend.Api.Entities.AssetUnit", b =>
+            modelBuilder.Entity("Itabis.Api.Entities.AssetUnit", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid");
@@ -102,9 +102,9 @@ namespace SitesLend.Api.Migrations
                         });
                 });
 
-            modelBuilder.Entity("SitesLend.Api.Entities.AssetUnit", b =>
+            modelBuilder.Entity("Itabis.Api.Entities.AssetUnit", b =>
                 {
-                    b.HasOne("SitesLend.Api.Entities.AssetCategory", "Category")
+                    b.HasOne("Itabis.Api.Entities.AssetCategory", "Category")
                         .WithMany("Units")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -113,7 +113,7 @@ namespace SitesLend.Api.Migrations
                     b.Navigation("Category");
                 });
 
-            modelBuilder.Entity("SitesLend.Api.Entities.AssetCategory", b =>
+            modelBuilder.Entity("Itabis.Api.Entities.AssetCategory", b =>
                 {
                     b.Navigation("Units");
                 });

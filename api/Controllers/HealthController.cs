@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using SitesLend.Api.Dtos;
-using SitesLend.Api.Services;
+using Itabis.Api.Dtos;
+using Itabis.Api.Services;
 
-namespace SitesLend.Api.Controllers;
+namespace Itabis.Api.Controllers;
 
 [ApiController]
 [Route("api/health")]

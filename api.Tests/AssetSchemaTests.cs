@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
-using SitesLend.Api.Data;
+using Itabis.Api.Data;
 
-namespace SitesLend.Api.Tests;
+namespace Itabis.Api.Tests;
 
 // Proves that PostgreSQL itself enforces the rules from docs/erd.md (ERD v2), not only the C# code.
 // The rows are inserted with SQL on purpose, so EF Core cannot stop a bad value first.

@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace SitesLend.Api.Migrations
+namespace Itabis.Api.Migrations
 {
     /// <summary>
     /// Brings AssetCategories and AssetUnits in line with docs/erd.md (ERD v2).

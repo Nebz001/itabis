@@ -1,4 +1,4 @@
-namespace SitesLend.Api.Entities;
+namespace Itabis.Api.Entities;
 
 public class AssetUnit
 {

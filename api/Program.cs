@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
-using SitesLend.Api.Data;
-using SitesLend.Api.Services;
+using Itabis.Api.Data;
+using Itabis.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 

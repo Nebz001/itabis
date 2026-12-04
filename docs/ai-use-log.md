@@ -381,6 +381,23 @@ Both drill descriptions are drafts and need human review. Drill 1 was planted by
 - **Decision:** Draft, needs human review
 - **Why:** Not decided yet. The human checks and finishes this entry.
 
+#### Entry 14
+
+- **Date:** 2026-12-03
+- **Task:** Verification (task ID to confirm)
+- **Tool:** Claude Code
+- **What I asked (short):** List the checks for the backend, then check again with PostgreSQL running.
+- **What it produced or changed:**
+  - No code or config changed. Only this entry was added.
+  - A command to check the PostgreSQL service and port 5432 was blocked by the Claude Code permission classifier. The agent did not retry it. It read `api.Tests/DatabaseFixture.cs` and then ran the checks below.
+- **Checks I ran:**
+  - `dotnet build --no-incremental`: 0 warnings, 0 errors.
+  - `dotnet format --verify-no-changes`: exit code 0.
+  - `dotnet test`: 22 of 22 passed.
+- **To do:** none for the code. The client checks were not run.
+- **Decision:** Draft, needs human review
+- **Why:** Not decided yet. The human checks and finishes this entry.
+
 ## Setup (task ID to confirm)
 
 ### Entries
@@ -523,6 +540,23 @@ Both drill descriptions are drafts and need human review. Drill 1 was planted by
 - **Why:** Not decided yet. The human checks and finishes this entry.
 
 ## No task yet
+
+### Entries
+
+#### Entry 15
+
+- **Date:** 2026-12-04
+- **Task:** Learning (task ID to confirm)
+- **Tool:** Claude Code
+- **What I asked (short):** Read and scan the project and find the code that does REST over HTTP.
+- **What it produced or changed:**
+  - An explanation in chat of the HTTP code: the two API controllers, the `Program.cs` setup, the two Angular services, the dev proxy and the API tests.
+  - Found only `GET` endpoints (`/api/health`, `/api/assets`). No create, update or delete yet.
+  - No code or config changed. Only this entry was added.
+- **Checks I ran:** file listing, text search and reading the files. No build, lint or tests. The "what happens if removed" notes were not tried out.
+- **To do:** check the explanation against the code.
+- **Decision:** Draft, needs human review
+- **Why:** Not decided yet. The human checks and finishes this entry.
 
 ### Prompt injection checks
 

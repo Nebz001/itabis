@@ -594,6 +594,20 @@ Both drill descriptions are drafts and need human review. Drill 1 was planted by
 - **Decision:** Draft, needs human review
 - **Why:** Not decided yet. The human checks and finishes this entry.
 
+#### Entry 18
+
+- **Date:** 2026-12-09
+- **Task:** Ignore the local plans folder
+- **Tool:** Claude Code
+- **What I asked (short):** Include the plans folder in `.gitignore`.
+- **What it produced or changed:**
+  - `.gitignore`: added `docs/plans/` at the end, so local planning notes are not committed.
+  - Added this entry. Nothing inside `docs/plans/` was read or changed.
+- **Checks I ran:** `git check-ignore -v docs/plans` matched the new rule on line 500, and `git status --short` shows only ` M .gitignore` (the folder is no longer untracked). No build, lint or tests (no code changed).
+- **To do:** review the diff, then commit. Any plan files already committed elsewhere would still be tracked (none were found under `docs/plans/`).
+- **Decision:** Draft, needs human review
+- **Why:** Not decided yet. The human checks and finishes this entry.
+
 ### Prompt injection checks
 
 #### Next drill

@@ -495,3 +495,6 @@ docs/project-cheat-sheet.md
 
 # Local reference PDFs (task documents, not committed)
 docs/**/*.pdf
+
+# Local planning notes (not committed)
+docs/plans/

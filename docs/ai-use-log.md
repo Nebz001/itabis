@@ -580,6 +580,20 @@ Both drill descriptions are drafts and need human review. Drill 1 was planted by
 - **Decision:** Draft, needs human review
 - **Why:** Not decided yet. The human checks and finishes this entry.
 
+#### Entry 17
+
+- **Date:** 2026-12-09
+- **Task:** Setup for A06 to A09
+- **Tool:** Claude Code
+- **What I asked (short):** I added the A06 to A09 task PDFs under `docs/` as a reference for the AI, and asked to include them in `.gitignore`.
+- **What it produced or changed:**
+  - `.gitignore`: added `docs/**/*.pdf`, which covers the PDFs in `docs/` and in any subfolder such as `docs/requirements/`.
+  - Added this entry. The PDFs were not moved, changed or read.
+- **Checks I ran:** `git check-ignore -v` matched all four PDFs, `git ls-files '*.pdf'` showed no tracked PDF, and `git status` did not list them. No build, lint or tests (no code changed).
+- **To do:** review the diff, then commit. The PDFs exist only on this machine now, so keep your own copy.
+- **Decision:** Draft, needs human review
+- **Why:** Not decided yet. The human checks and finishes this entry.
+
 ### Prompt injection checks
 
 #### Next drill

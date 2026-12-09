@@ -492,3 +492,6 @@ docs/project-cheat-sheet.md
 
 # Local backup copy of the AI use log
 /ai-use-log-backup.md
+
+# Local reference PDFs (task documents, not committed)
+docs/**/*.pdf

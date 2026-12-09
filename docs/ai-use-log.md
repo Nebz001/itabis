@@ -626,6 +626,27 @@ Both drill descriptions are drafts and need human review. Drill 1 was planted by
 - **Decision:** Draft, needs human review
 - **Why:** Not decided yet. The human checks and finishes this entry.
 
+#### Entry 20
+
+- **Date:** 2026-12-09
+- **Task:** A10 Phase 0: check the starting point
+- **Tool:** Claude Code
+- **What I asked (short):** Start Phase 0 of the A10 plan. I approved the plan with conditions: confirm the seeder only writes to the `itabis` database and does not duplicate rows, start the API and client myself, check all seven endpoints with curl and record the real status codes and counts, stop if any check is missing or fails, and stop both servers at the end.
+- **What it produced or changed:**
+  - `docs/plans/A10-frontend-build.md`: filled in section 17 and ticked two Phase 0 boxes. The browser check box is left open.
+  - No code changed.
+  - Added this entry.
+- **Checks I ran:**
+  - Before any change: `npm test` 10 of 10 passed, `npm run lint` clean, `npm run build` succeeded, `dotnet test` 118 of 118 passed.
+  - Database: the API connection is `itabis` and the test connection is `itabis_test` (database name only was read from user secrets, nothing else was shown). The seeder ran a second time with no change: same ids, same versions, 26 units, 5 categories, no duplicates.
+  - Endpoints: all seven answered with the expected status codes (200, 404, 409, 400). The calls were chosen so the dev database was not changed. A 201 add was not run against the dev database.
+  - Browser: the status page works. `/assets` shows its error state because the client still calls the removed `/api/assets` (expected, Phase 1 fixes it).
+- **Problems:** the first attempt to stop the client left its `node` process running on port 4200. I found it by port, checked my own server output, and stopped it. Both servers are now down (nothing listening on 4200, 7029 or 5044).
+- **What it did not do:** it did not look at the wireframe pictures in A08 (no PDF renderer here), only the text notes.
+- **To do:** review section 17 of the plan. Check that you are happy with the one open box, then commit.
+- **Decision:** Draft, needs human review
+- **Why:** Not decided yet. The human checks and finishes this entry.
+
 ### Prompt injection checks
 
 #### Next drill

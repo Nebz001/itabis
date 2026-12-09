@@ -608,6 +608,24 @@ Both drill descriptions are drafts and need human review. Drill 1 was planted by
 - **Decision:** Draft, needs human review
 - **Why:** Not decided yet. The human checks and finishes this entry.
 
+#### Entry 19
+
+- **Date:** 2026-12-09
+- **Task:** A10 prerequisite: missing API parts for units and categories
+- **Tool:** Claude Code
+- **What I asked (short):** Read `docs/plans/A10-frontend-build.md` and the docs, and start the first phase. It found the API had only `GET /api/assets`, so I decided the API parts get built first, before any Angular page.
+- **What it produced or changed:**
+  - New endpoints under `/api/v1`: units (list, get, add, edit) and categories (list, add, edit). They are anonymous for now, with a TODO for A11.
+  - One error format with codes (`VALIDATION_FAILED`, `NOT_FOUND`, `VERSION_CONFLICT`, `DUPLICATE_ASSET_TAG`, `DUPLICATE_CATEGORY_NAME`, `INTERNAL_ERROR`) and a `traceId`. A 500 returns no technical details.
+  - Removed the old `AssetsController`, `AssetService`, `IAssetService`, `AssetUnitDto` and `AssetsEndpointTests` (I approved this first).
+  - The seeder now adds missing demo rows by tag and name (26 units, 5 categories). No migration was needed.
+  - Tests: 22 became 118. `docs/plans/A10-frontend-build.md` section 17.1 lists the endpoints, rules and doc differences.
+- **Checks I ran:** The tests were written first and 100 of 114 failed for the right reasons. After the code, `dotnet build` gave 0 warnings and `dotnet test` gave 118 of 118 passed. `dotnet format --verify-no-changes` was clean. I did not run the client checks or the app in a browser.
+- **What the tests caught:** a first version put `OrderBy` after the DTO projection and EF could not translate it (500 on every list call). A test also found that a JSON error leaked .NET type names (`System.Nullable...Itabis.Api.Entities.AssetCondition`). Both were fixed. A deliberate leak in the 500 handler made its test fail, so that test works.
+- **To do:** review the diff, especially the anonymous controllers, the version check in `UnitService.UpdateAsync` and the seeder. Then commit. The client still calls the removed `/api/assets`, and `README.md` line 91 is out of date, until Phase 1.
+- **Decision:** Draft, needs human review
+- **Why:** Not decided yet. The human checks and finishes this entry.
+
 ### Prompt injection checks
 
 #### Next drill
